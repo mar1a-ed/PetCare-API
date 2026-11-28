@@ -10,10 +10,11 @@ function Navbar(){
 
                 <ul className="esquerda">
                     <li><Link to='/'>Início</Link></li>
-                    <li><a href='#servicos'>Serviços</a></li>
-                    <li><a href='#agendar'>Agendar</a></li>
-                    <li><a href='#sobre'>Sobre Nós</a></li>
+                    <li><Link to='/servicos'>Serviços</Link></li>
+                    <li><Link to='/agendar'>Agendar</Link></li>
+                    <li><a href='/sobre'>Sobre Nós</a></li>
                     <li><a href='#contato'>Contato</a></li>
+                    
                 </ul>
 
                 <ul className="direita">
