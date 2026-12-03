@@ -22,7 +22,7 @@ function Agendar() {
     }
 
     return (
-        <div className="pagina-agendar">
+        <div id='agendar' className="pagina-agendar">
 
             <div className="cabecalho-agendar">
                 <span>🐾 AGENDAMENTO</span>

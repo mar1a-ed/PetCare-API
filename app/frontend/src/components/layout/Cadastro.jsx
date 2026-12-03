@@ -90,7 +90,7 @@ export function Cadastro(){
                     {carregando ? 'Cadastrando...' : 'Criar Conta'}
                 </button>
                 <p className="autenticacao-footer">
-                    Já é cadastrado? Entre já
+                    Já é cadastrado? <Link to='/login'>Entre já</Link>
                 </p>
             </div>
         </div>

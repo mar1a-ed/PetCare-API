@@ -5,6 +5,8 @@ import Home from './pages/public/Home'
 import { Cadastro } from './components/layout/Cadastro'
 import Servicos from './pages/public/Servicos'
 import Agendar from './pages/public/Agendar'
+import Sobre from './pages/public/Sobre'
+import Contato from './pages/public/Contato'
 
 function App() {
   return (
@@ -16,7 +18,8 @@ function App() {
         <Route path='/cadastro' element={<Cadastro />} />
         <Route path='/servicos' element={<Servicos />} />
         <Route path='/agendar' element={<Agendar />} />
-        
+        <Route path='/sobre' element={<Sobre />} />
+        <Route path='/contato' element={<Contato />} />
       </Routes>
       
     </BrowserRouter>

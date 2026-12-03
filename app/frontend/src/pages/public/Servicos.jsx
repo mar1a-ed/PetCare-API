@@ -53,7 +53,7 @@ const servicos = [
 
 function Servicos() {
     return (
-        <div className="pagina-servicos">
+        <div id='servicos' className="pagina-servicos">
             <header className="cabecalho-servicos">
                 <span>🐾 CONHEÇA NOSSOS SERVIÇOS</span>
                 <h1>Um cuidado especial <br /> para quem você ama.</h1>

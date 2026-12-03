@@ -1,0 +1,71 @@
+.sobre{
+    background-color: #fff;
+    padding: 5rem 2rem;
+    scroll-margin-top: 80px;
+}
+
+.sobre-container{
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.sobre-tag{
+    display: inline-block;
+    background-color: #f4effa;
+    color: #7b3fa3;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.sobre-texto h2{
+    color: #3b1754;
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+    max-width: 700px;
+}
+
+.sobre-texto > p{
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    max-width: 800px;
+}
+
+.sobre-diferenciais{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.diferencial-card{
+    background-color: #f2f0f5;
+    border: 1.5px solid #eadcf5;
+    border-radius: 15px;
+    padding: 1.8rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.diferencial-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(74, 29, 107, 0.1);
+}
+
+.diferencial-card h3{
+    color: #3b1754;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+    border-left: 4px solid #ff6b00;
+    padding-left: 0.75rem;
+}
+
+.diferencial-card p{
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
