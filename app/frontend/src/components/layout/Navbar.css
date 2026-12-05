@@ -61,7 +61,10 @@ nav ul.esquerda{
 }
 
 nav ul.direita{
+    display: flex;
+    gap: 0.8rem;
     float: right;
+    margin-right: 1.5rem;
 }
 
 nav ul div.user-icon{
@@ -78,4 +81,24 @@ nav ul div.user-icon{
 nav ul div.user-icon:hover{
     color: #ad78d6;
     cursor: pointer;
+}
+
+nav ul li .btn-sair{
+    background-color: #3b1754;
+    color: #fff;
+    border: 1.5px solid #3b1754;
+    padding: 0.55rem 1.3rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins';
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: -13px;
+}
+
+.btn-sair:hover{
+    background-color: #d9383a;
+    border-color: #d9383a;
+    color: #fff;
 }

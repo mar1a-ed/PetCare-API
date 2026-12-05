@@ -69,7 +69,7 @@ function Navbar(){
                                 </Link>
                             </li>
                             <li>
-                                <button onClick={handleSair} className='entrar' style={{background: 'none', border: 'none', cursor: 'pointer'}}>Sair</button>
+                                <button onClick={handleSair} className='btn-sair'>Sair</button>
                             </li>
                         </>
                     )}
