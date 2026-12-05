@@ -1,0 +1,59 @@
+generator client{
+  provider = "prisma-client-js"
+}
+
+datasource db{
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+enum Role{
+  Admin
+  Cliente
+}
+
+model Usuario{
+  id Int @id @default(autoincrement())
+  nome String
+  email String @unique
+  telefone String
+  senha String
+  role Role @default(Cliente)
+  pets Pet[]
+  agendamentos Agendamento[]
+  criandoEm DateTime @default(now())
+}
+
+model Pet{
+  id Int @id @default(autoincrement())
+  nome String
+  especie String
+  raca String
+  idade String
+  usuarioId Int
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  agendamentos Agendamento[]
+}
+
+model Servico{
+  id Int @id @default(autoincrement())
+  nome String
+  descricao String
+  preco Float
+  ativo Boolean @default(true)
+  agendamentos Agendamento[]
+}
+
+model Agendamento{
+  id Int @id @default(autoincrement())
+  data String
+  horario String
+  observacoes String?
+  status String @default("Pendente")
+  usuarioId Int
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  petId Int
+  pet Pet @relation(fields: [petId], references: [id], onDelete: Cascade)
+  servicoId Int
+  servico Servico @relation(fields: [servicoId], references: [id])
+}

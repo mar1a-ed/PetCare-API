@@ -3,15 +3,13 @@ import { useNavigate, Link } from 'react-router-dom'
 import './Cadastro.css'
 import './Tipografia.css'
 
-export function Cadastro(){
+function Cadastro(){
     const navegar = useNavigate();
 
-    /* aqui foi usado useState pra cada vez q o user acessar o formulario (seja de login ou cadastro) ele vai começar vazio */
     const [dadosForm, setDadosForm] = useState({
         nome: '', email: '', telefone: '', senha: '', confirmarSenha: ''
     });
 
-    /* semelhante daqui acima, como ainda não tem erro, vai começar vazio (ainda não implementei o erro la embaixo gnt, depois faço com o login) */
     const [erro, setErro] = useState('');
 
     const [carregando, setCarregando] = useState(false);
@@ -39,6 +37,7 @@ export function Cadastro(){
                 body: JSON.stringify({
                     nome: dadosForm.nome,
                     email: dadosForm.email,
+                    senha: dadosForm.senha,
                     telefone: dadosForm.telefone
                 })
             });
@@ -63,7 +62,7 @@ export function Cadastro(){
             <div className="autenticacao-card">
                 <h2 className="autenticacao-titulo">Faça seu cadastro:</h2>
                 <p className="autenticacao-subtitulo">Cadastre-se para agendar serviços e cuidados essenciais para seu animalzinho.</p>
-
+                {erro && <div className="alert-erro">{erro}</div>}
                 <form onSubmit={submitHandle} className="autenticacao-form">
                     <div className="inputs">
                         <label htmlFor="nome">Nome</label>
@@ -85,10 +84,11 @@ export function Cadastro(){
                         <label htmlFor="confirmarSenha">Confirmar Senha</label>
                         <input type="password" id="confirmarSenha" name="confirmarSenha" value={dadosForm.confirmarSenha} onChange={mudarHandle} required></input>
                     </div>
+                    <button type="submit" className="botaoCadastrar" disabled={carregando}>
+                        {carregando ? 'Cadastrando...' : 'Criar Conta'}
+                    </button>
                 </form>
-                <button type="submit" className="botaoCadastrar" disabled={carregando}>
-                    {carregando ? 'Cadastrando...' : 'Criar Conta'}
-                </button>
+                
                 <p className="autenticacao-footer">
                     Já é cadastrado? <Link to='/login'>Entre já</Link>
                 </p>
@@ -97,3 +97,5 @@ export function Cadastro(){
     )
 
 }
+
+export default Cadastro

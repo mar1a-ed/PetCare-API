@@ -19,7 +19,7 @@ function Home(){
                         <div className='inicio-texto'>
                             <h1>Cuide da Saúde e Bem-Estar do seu Bichinho!</h1>
                             <p>Agende seu horário agora mesmo na PetCare.</p>
-                            <a href='/sobre' className='saiba-mais'>Saiba +</a>
+                            <a href='#sobre' className='saiba-mais'>Saiba +</a>
                         </div>
                     </div>
                 </div>
