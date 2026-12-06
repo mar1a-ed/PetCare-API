@@ -10,7 +10,7 @@ export const petRepository = {
     },
 
     findAll(){
-        return prisma.pet.findMany({ include: { usuario: { select: { id: true, nome: true, email: true } }, orderBy: { id: 'desc' } }});
+        return prisma.pet.findMany({ include: { usuario: { select: { id: true, nome: true, email: true } }}, orderBy: { id: 'desc' } });
     },
 
     findById(id){

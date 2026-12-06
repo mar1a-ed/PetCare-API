@@ -17,7 +17,7 @@ function Login(){
         setCarregando(true);
 
         try{
-            const response = await fetch('http://localhost:3000/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, senha }) });
+            const response = await fetch('http://localhost:3000/usuarios/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, senha }) });
 
             const dadosJson = await response.json();
 
@@ -25,10 +25,13 @@ function Login(){
                 throw new Error(dadosJson.message);
             }
 
-            localStorage.setItem('token', dadosJson.token || dadosJson.jwtToken);
-            localStorage.setItem('usuarioLogado', JSON.stringify(dadosJson.user));
+            const usuarioLogado = dadosJson.usuario || dadosJson.user;
+            const token = dadosJson.token || dadosJson.jwtToken;
 
-            if(dadosJson.user.role === 'Admin'){
+            localStorage.setItem('token', token);
+            localStorage.setItem('usuarioLogado', JSON.stringify(usuarioLogado));
+
+            if(usuarioLogado?.role === 'Admin'){
                 navegar('/admin');
             }else{
                 navegar('/cliente');

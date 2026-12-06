@@ -107,6 +107,10 @@ export function AbaAgendamento({ avisar, atualizarQtd }){
                             </select>
                         </div>
                         <div className="inputs">
+                            <label>Data *</label>
+                            <input type="date" id="agendamentoData" min={new Date().toISOString().split('T')[0]} value={formAgendamento.data} onChange={(e) => setFormAgendamento({ ...formAgendamento, data: e.target.value })} required></input>
+                        </div>
+                        <div className="inputs">
                             <label>Horário *</label>
                             <div className="horarios-grid">{['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'].map((hora) => (
                                 <button type="button" key={hora} className={formAgendamento.horario === hora ? 'hora-btn selecionada' : 'hora-btn'} onClick={() => setFormAgendamento({ ...formAgendamento, horario: hora })}>{hora}</button>

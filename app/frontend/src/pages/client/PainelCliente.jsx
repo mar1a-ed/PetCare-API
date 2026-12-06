@@ -19,8 +19,31 @@ function PainelCliente(){
         setTimeout(() => setAviso(''), 3500);
     }
 
+    const carregarQuantidadeTotais = async(token) => {
+        const headers = { 'Authorization': `Bearer ${token}` };
+        
+        try{
+            const [resPets, resAgendamentos] = await Promise.all([
+                fetch('http://localhost:3000/pets/meus', { headers }),
+                fetch('http://localhost:3000/agendamentos/meus', { headers })
+            ]);
+
+            if(resPets.ok){
+                setQtdPets((await resPets.json()).length);
+            }
+
+            if(resAgendamentos.ok){
+                setQtdAgendamentos((await resAgendamentos.json()).length);
+            }
+
+        }catch(erro){
+            console.error('Erro ao carregar quantidades totais de dados do painel:', erro);
+        }
+    }
+
     useEffect(() => {
         const userSalvo = JSON.parse(localStorage.getItem('usuarioLogado'));
+        const token = localStorage.getItem('token');
 
         if(!userSalvo || userSalvo.role !== 'Cliente'){
             navegar('/login');
@@ -28,6 +51,7 @@ function PainelCliente(){
         }
 
         setUsuario(userSalvo);
+        carregarQuantidadeTotais(token);
     }, [navegar]);
 
     if(!usuario){

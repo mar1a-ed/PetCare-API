@@ -21,7 +21,7 @@ model Usuario{
   role Role @default(Cliente)
   pets Pet[]
   agendamentos Agendamento[]
-  criandoEm DateTime @default(now())
+  criadoEm DateTime @default(now())
 }
 
 model Pet{

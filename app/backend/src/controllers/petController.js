@@ -12,7 +12,7 @@ export const petController = {
 
     async findPets(req, res){
         try{
-            const pets = await petService.findPets(req.usuario.id);
+            const pets = await petService.findByUser(req.usuario.id);
             return res.json(pets);
         }catch(error){
             return res.status(error.status).json({ message: error.message });

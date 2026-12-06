@@ -9,7 +9,7 @@ export const petService = {
         return await petRepository.create({ nome, especie, raca, idade: String(idade), usuarioId: Number(usuarioId) });
     },
 
-    async findPets(usuarioId){
+    async findByUser(usuarioId){
         return await petRepository.findByUser(usuarioId);
     },
 
