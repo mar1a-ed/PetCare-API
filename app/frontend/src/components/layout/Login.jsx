@@ -25,7 +25,7 @@ function Login(){
                 throw new Error(dadosJson.message);
             }
 
-            localStorage.setItem('token', dadosJson.token);
+            localStorage.setItem('token', dadosJson.token || dadosJson.jwtToken);
             localStorage.setItem('usuarioLogado', JSON.stringify(dadosJson.user));
 
             if(dadosJson.user.role === 'Admin'){

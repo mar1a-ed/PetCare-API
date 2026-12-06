@@ -1,9 +1,10 @@
-const express = require('express');
-const cors = require('cors');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const { PrismaClient } = require('@prisma/client');
-require('dotenv').config();
+import express from 'express';
+import cors from 'cors';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { PrismaClient } from '@prisma/client';
+import 'dotenv/config';
+import petRoute from './routes/petRoute.js';
 
 const app = express();
 
@@ -56,6 +57,8 @@ app.post('/login', async(req, res) => {
         return res.status(500).json({ message: 'Erro ao fazer login.' });
     }
 });
+
+app.use('/pets', petRoute);
 
 app.listen(3000, () => {
     console.log('Executando na porta 3000');
