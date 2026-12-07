@@ -9,7 +9,7 @@ export const agendamentoService = {
         }
 
         const pet = await petRepository.findById(petId);
-        if(!petId){
+        if(!pet){
             throw { status: 404, message: 'Pet não encontrado.' };
         }
 

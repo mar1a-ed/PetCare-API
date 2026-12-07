@@ -7,7 +7,7 @@ export const usuarioController = {
             return res.status(201).json({ message: 'Conta criada com sucesso!', usuario });
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
@@ -17,17 +17,17 @@ export const usuarioController = {
             return res.json(dados);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
     async findById(req, res){
         try{
-            const usuario = await usuarioService.findById(req.params.id);
+            const usuario = await usuarioService.findById(req.params.id, req.usuario);
             return res.json(usuario);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
@@ -37,7 +37,7 @@ export const usuarioController = {
             return res.json(usuarios);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
@@ -47,7 +47,27 @@ export const usuarioController = {
             return res.json(usuario);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
+        }
+    },
+
+    async updateRole(req, res){
+        try{
+            const usuario = usuarioService.updateRole(req.params.id, req.usuario);
+            return res.json(usuario);
+        }catch(erro){
+            console.error(erro);
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
+        }
+    },
+
+    async delete(req, res){
+        try{
+            await usuarioService.delete(req.params.id);
+            return res.json({ message: 'Usuario removido com sucesso.' });
+        }catch(erro){
+            console.error(erro);
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     }
 };

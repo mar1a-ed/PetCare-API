@@ -7,7 +7,7 @@ export const servicoController = {
             return res.status(201).json(servico);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
@@ -17,7 +17,7 @@ export const servicoController = {
             return res.json(servicos);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
@@ -27,7 +27,7 @@ export const servicoController = {
             return res.json(servicos);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
@@ -37,7 +37,7 @@ export const servicoController = {
             return res.json(servico);
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     },
 
@@ -47,7 +47,7 @@ export const servicoController = {
             return res.json({ message: 'Serviço removido.' });
         }catch(erro){
             console.error(erro);
-            return res.status(erro.status).json({ message: erro.message });
+            return res.status(erro.status || 500).json({ message: erro.message || 'Erro de servidor' });
         }
     }
 };

@@ -61,6 +61,9 @@ export function AbaAgendamento({ avisar, atualizarQtd }){
             avisar('Agendamento realizado com sucesso!');
             setFormAgendamento({ petId: '', servicoId: '', data: '', horario: '', observacoes: '' });
             carregarDados();
+        }else{
+            const erro = await res.json();
+            alert(erro.message || 'Erro ao realizar agendamento.')
         }
     };
 

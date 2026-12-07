@@ -57,3 +57,13 @@ model Agendamento{
   servicoId Int
   servico Servico @relation(fields: [servicoId], references: [id])
 }
+
+model Contato{
+  id Int @id @default(autoincrement())
+  nome String
+  email String
+  assunto String
+  conteudo String
+  lida Boolean @default(false)
+  criadoEm DateTime @default(now())
+}

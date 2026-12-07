@@ -41,7 +41,11 @@ export const usuarioService = {
         return {token: jwtToken, jwtToken, usuario: { id: usuario.id, nome: usuario.nome, email: usuario.email, telefone: usuario.telefone, role: usuario.role } };
     },
 
-    async findById(id){
+    async findById(id, usuarioLogado){
+        if(Number(id) !== Number(usuarioLogado.id) && usuarioLogado.role !== 'Admin'){
+            throw { status: 403, message: 'Você não têm permissão para acessar este recurso.' };
+        }
+
         const usuario = await usuarioRepository.findById(id);
 
         if(!usuario){
@@ -80,6 +84,37 @@ export const usuarioService = {
         }
 
         return await usuarioRepository.update(id, { nome, email, telefone });
+    },
+
+    async updateRole(id, usuarioLogado, role){
+        if(!['Admin', 'Cliente'].includes(role)){
+            throw { status: 400, message: 'Role inválido.' };
+        }
+
+        if(Number(id) === Number(usuarioLogado.id)){
+            throw { status: 403, message: 'Você não tem permissão para acessar este recurso.' };
+        }
+
+        const usuario = await usuarioRepository.findById(id);
+        if(!usuario){
+            throw { status: 404, message: 'Usuário não encontrado.' };
+        }
+
+        return await usuarioRepository.updateRole(id, role);
+    },
+
+    async delete(id, usuarioLogado){
+        if(Number(id) === Number(usuarioLogado.id)){
+            throw { status: 403, message: 'Você não tem permissão para acessar este recurso.' };
+        }
+
+        const usuario = await usuarioRepository.findById(id);
+        if(!usuario){
+            throw { status: 404, message: 'Usuário não encontrado.' };
+        }
+
+        await usuarioRepository.delete(id);
+
     }
 
 };

@@ -29,7 +29,7 @@ function PainelAdmin(){
             const [resPets, resAgendamentos, resServicos, resUsuarios] = await Promise.all([
                 fetch('http://localhost:3000/pets', { headers }),
                 fetch('http://localhost:3000/agendamentos', { headers }),
-                fetch('http://localhost:3000/servicos', { headers }),
+                fetch('http://localhost:3000/servicos/todos', { headers }),
                 fetch('http://localhost:3000/usuarios', { headers })
             ]);
 

@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Agendar.css'
 
 function Agendar() {
-    const [horarioSelecionado, setHorarioSelecionado] = useState('')
+    const navegar = useNavigate();
+    const [horarioSelecionado, setHorarioSelecionado] = useState('');
 
     const horarios = [
         '08:00', '09:00', '10:00', '11:00',
@@ -15,6 +17,17 @@ function Agendar() {
         if (!horarioSelecionado) {
             alert('Selecione um horário para continuar.')
             return
+        }
+
+        const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+
+        if(usuario?.role === 'Cliente'){
+            navegar('/cliente');
+        }else if(usuario?.role === 'Admin'){
+            navegar('/admin');
+        }else{
+            alert('Cadastre-se agora ou entre em sua conta para prosseguir com o agendamento.');
+            navegar('/login');
         }
 
         alert('Formulário preenchido! Para confirmar seu agendamento, é necessário conectar o formulário ao sistema de atendimento.')

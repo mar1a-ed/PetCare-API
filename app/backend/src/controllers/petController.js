@@ -6,7 +6,7 @@ export const petController = {
             const pet = await petService.create(req.usuario.id, req.body);
             return res.status(201).json(pet);
         }catch(error){
-            return res.status(error.status || 500).json({ message: error.message });
+            return res.status(error.status || 500).json({ message: error.message || 'Erro de servidor' });
         }
     },
 
@@ -15,7 +15,7 @@ export const petController = {
             const pets = await petService.findByUser(req.usuario.id);
             return res.json(pets);
         }catch(error){
-            return res.status(error.status).json({ message: error.message });
+            return res.status(error.status || 500).json({ message: error.message || 'Erro de servidor' });
         }
     },
 
@@ -24,7 +24,7 @@ export const petController = {
             const pets = await petService.findAll();
             return res.json(pets);
         }catch(error){
-            return res.status(error.status).json({ message: error.message });
+            return res.status(error.status || 500).json({ message: error.message || 'Erro de servidor' });
         }
     },
 
@@ -33,7 +33,7 @@ export const petController = {
             const pet = await petService.update(req.params.id, req.usuario, req.body);
             return res.json(pet);
         }catch(error){
-            return res.status(error.status).json({ message: error.message });
+            return res.status(error.status || 500).json({ message: error.message || 'Erro de servidor' });
         }
     },
 
@@ -42,7 +42,7 @@ export const petController = {
             await petService.delete(req.params.id, req.usuario);
             return res.json({ message: 'Pet removido!' });
         }catch(error){
-            return res.status(error.status).json({ message: error.message });
+            return res.status(error.status || 500).json({ message: error.message || 'Erro de servidor' });
         }
     }
 };

@@ -9,5 +9,7 @@ router.post('/login', usuarioController.login);
 router.get('/', autenticarToken, somenteAdmin, usuarioController.findAll);
 router.get('/:id', autenticarToken, usuarioController.findById);
 router.put('/:id', autenticarToken, usuarioController.update);
+router.patch('/:id', autenticarToken, somenteAdmin, usuarioController.updateRole);
+router.delete('/:id', autenticarToken, somenteAdmin, usuarioController.delete);
 
 export default router;

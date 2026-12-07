@@ -3,19 +3,39 @@ import { useState } from 'react'
 
 function Contato(){
     const [form, setForm] = useState({nome: '', email: '', assunto: '', mensagem: ''});
-
+    const [enviando, setEnviando] = useState(false);
     const [enviado, setEnviado] = useState(false);
 
     const handleMudar = (e) => {
         setForm({...form, [e.target.name]: e.target.value });
     }
 
-    const handleEnviar = (e) => {
+    const handleEnviar = async(e) => {
         e.preventDefault();
-        setEnviado(true);
-        setForm({ nome: '', email: '', assunto: '', mensagem: ''});
+        setEnviando(true);
 
-        setTimeout(() => { setEnviado(false); }, 4000);
+        try{
+            const res = await fetch('http://localhost:3000/contato', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(form)
+            });
+
+            if(res.ok){
+                setEnviado(true);
+                setForm({ nome: '', email: '', assunto: '', mensagem: ''});
+                setTimeout(() => { setEnviado(false); }, 4000);
+            }else{
+                const erro = await res.json();
+                alert(erro.message);
+            }
+
+        }catch(erro){
+            console.error('Erro ao conectar:', erro);
+            alert('Não foi possível conectar ao servidor.');
+        }finally{
+            setEnviando(false);
+        }
     }
 
     return(
@@ -65,7 +85,7 @@ function Contato(){
                             <label htmlFor='contato-mensagem'>Mensagem</label>
                             <textarea id='contato-mensagem' name='mensagem' rows='4' value={form.mensagem} onChange={handleMudar} required></textarea>
                         </div>
-                        <button type='submit' className='btn-contato'>Enviar Mensagem</button>
+                        <button type='submit' className='btn-contato' disabled={enviando}>{enviando ? 'Enviando...' : 'Enviar Mensagem'}</button>
                     </form>
                 </div>
             </div>

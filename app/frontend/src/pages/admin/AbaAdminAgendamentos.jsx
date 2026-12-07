@@ -48,7 +48,7 @@ function AbaAdminAgendamentos({ avisar, atualizarQtd }){
                             <div>
                                 <strong>{agendamentos.servico?.nome}</strong> - Pet: {agendamentos.pet?.nome} ({agendamentos.pet?.especie})
                                 <p>Tutor: {agendamentos.usuario?.nome} . Telefone: {agendamentos.usuario?.telefone}</p>
-                                <p>Data: {agendamentos.data} às {agendamentos.horarios}</p>
+                                <p>Data: {agendamentos.data} às {agendamentos.horario}</p>
                                 {agendamentos.observacoes && <p>Obs: {agendamentos.observacoes}</p>}
                             </div>
                             <div className="item-botoes">

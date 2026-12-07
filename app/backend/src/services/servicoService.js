@@ -30,7 +30,7 @@ export const servicoService = {
             throw { status: 404, message: 'Serviço não encontrado.' };
         }
 
-        return await servicoRepository.update(id, { nome: nome ?? servico.nome, descricao: descricao ?? servico.descricao, preco: preco ?? servico.preco, ativo: ativo ?? servico.ativo });
+        return await servicoRepository.update(id, { nome: nome ?? servico.nome, descricao: descricao ?? servico.descricao, preco: preco !==undefined ? Number(preco) : servico.preco, ativo: ativo ?? servico.ativo });
     },
 
     async delete(id){
