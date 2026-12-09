@@ -22,7 +22,7 @@ export const usuarioRepository = {
     },
 
     updateRole(id, role){
-        return prisma.usuario.update({ where: { id: Number(id) }, data: role, select: { id: true, nome: true, email: true, telefone: true, role: true } });
+        return prisma.usuario.update({ where: { id: Number(id) }, data: { role }, select: { id: true, nome: true, email: true, telefone: true, role: true } });
     },
 
     delete(id){

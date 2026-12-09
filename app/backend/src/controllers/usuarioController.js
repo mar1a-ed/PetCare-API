@@ -53,7 +53,7 @@ export const usuarioController = {
 
     async updateRole(req, res){
         try{
-            const usuario = usuarioService.updateRole(req.params.id, req.usuario);
+            const usuario = await usuarioService.updateRole(req.params.id, req.usuario, req.body.role);
             return res.json(usuario);
         }catch(erro){
             console.error(erro);
@@ -63,7 +63,7 @@ export const usuarioController = {
 
     async delete(req, res){
         try{
-            await usuarioService.delete(req.params.id);
+            await usuarioService.delete(req.params.id, req.usuario);
             return res.json({ message: 'Usuario removido com sucesso.' });
         }catch(erro){
             console.error(erro);

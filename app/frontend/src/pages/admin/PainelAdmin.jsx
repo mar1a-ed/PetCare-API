@@ -86,7 +86,7 @@ function PainelAdmin(){
                     </div>
         
                     {abaAberta === 'pets' && (
-                        <AbaAdminPets atualizarQtd={setQtdPets} />
+                        <AbaAdminPets avisar={avisar} atualizarQtd={setQtdPets} />
                     )}
         
                     {abaAberta === 'agendamentos' && (                       
@@ -98,7 +98,7 @@ function PainelAdmin(){
                     )}
 
                     {abaAberta === 'usuarios' && (
-                        <AbaAdminUsuarios atualizarQtd={setQtdUsuarios} />
+                        <AbaAdminUsuarios avisar={avisar} atualizarQtd={setQtdUsuarios} />
                     )}
         
                 </div>
